@@ -1,0 +1,20 @@
+{
+  "name": "prisma-timeout-crash-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down -v",
+    "test": "node --env-file=.env --test test/timeout.test.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.6.0",
+    "@prisma/client": "7.6.0",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "prisma": "7.6.0"
+  }
+}
